@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TL EPUB Reader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 书库视图 -->
+    <div id="library-view" class="view">
+      <header>
+        <h1>📚 我的书库</h1>
+        <button id="add-book-btn" class="primary-btn">+ 添加书籍</button>
+      </header>
+      <input type="file" id="file-input" accept=".epub" hidden>
+      <div id="book-list"></div>
+    </div>
+
+    <!-- 阅读视图 -->
+    <div id="reader-view" class="view hidden">
+      <header>
+        <button id="back-btn" class="icon-btn">←</button>
+        <h2 id="book-title"></h2>
+        <button id="toc-btn" class="icon-btn">☰</button>
+      </header>
+      <div id="chapter-nav">
+        <button id="prev-chapter" class="nav-btn">◀ 上一章</button>
+        <span id="chapter-title"></span>
+        <button id="next-chapter" class="nav-btn">下一章 ▶</button>
+      </div>
+      <div id="content-container">
+        <div id="chapter-content"></div>
+      </div>
+      <div id="action-bar">
+        <button id="copy-btn" class="action-btn">📋 复制文本</button>
+        <button id="copy-html-btn" class="action-btn">📄 复制HTML</button>
+      </div>
+    </div>
+
+    <!-- 目录视图 -->
+    <div id="toc-view" class="view hidden">
+      <header>
+        <button id="toc-back-btn" class="icon-btn">←</button>
+        <h2>目录</h2>
+      </header>
+      <div id="toc-list"></div>
+    </div>
+  </div>
+  <script src="libs/jszip.min.js"></script>
+  <script src="libs/epub.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
